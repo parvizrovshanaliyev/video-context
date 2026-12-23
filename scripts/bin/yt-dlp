@@ -1,0 +1,4 @@
+#!/bin/zsh
+set -eu
+TASK_ROOT="${0:A:h:h:h}"
+exec "$TASK_ROOT/.venv/bin/python" -m yt_dlp --ignore-config --no-cookies --no-cookies-from-browser --js-runtimes node "$@"

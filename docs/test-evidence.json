@@ -1,0 +1,87 @@
+{
+  "checked_date": "2026-12-03",
+  "unit_and_boundary_tests": {
+    "run": 11,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "instagram_public_reel": {
+    "status": "partial",
+    "transcript_segments": 0,
+    "frame_count": 6,
+    "ocr_items": 2,
+    "metadata_available": true,
+    "cloud_upload_used": false,
+    "browser_cookies_used": false,
+    "warnings": [
+      "No transcript available for this video."
+    ]
+  },
+  "synthetic_local_video": {
+    "status": "ready",
+    "transcript_segments": 2,
+    "frame_count": 1,
+    "ocr_items": 0,
+    "metadata_available": true,
+    "cloud_upload_used": false,
+    "browser_cookies_used": false,
+    "warnings": [
+      "Removed 2 near-duplicate frame(s) (3 → 1)",
+      "Transcript generated via Whisper fallback (no native transcript available)."
+    ]
+  },
+  "synthetic_asr_content_checks": {
+    "local_video_phrase": true,
+    "blue_word": true
+  },
+  "youtube_connected_transcript": {
+    "provider": "TubeAlfred",
+    "test_video": "Me at the zoo",
+    "timestamped_segments": 6,
+    "caption_kind": "manual",
+    "language": "en",
+    "visual_inspection_proven": false,
+    "evidence": "Connected-tool response during this setup; not a local engine frame test."
+  },
+  "mcp_stdio": {
+    "initialize_ok": true,
+    "tools_list_ok": true,
+    "tool_count": 8,
+    "analysis_calls_made": 0,
+    "globally_registered": false
+  },
+  "runtime_doctor": {
+    "engine": "mcp-video-analyzer",
+    "engine_version": "0.12.1",
+    "node_available": true,
+    "ffmpeg_ready": true,
+    "yt_dlp_ready": true,
+    "local_whisper_ready": true,
+    "cloud_api_fallback_enabled": false,
+    "browser_session_access_enabled": false,
+    "models_preloaded": true
+  },
+  "npm_audit_known_vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "skill": {
+    "installed": true,
+    "validation": "Skill is valid!",
+    "source_matches_installed": true
+  },
+  "untested": [
+    "Every Instagram/YouTube URL",
+    "Private-account authentication",
+    "Full offline multimodal understanding",
+    "Azerbaijani/Turkish transcription calibration",
+    "Claude environment installation",
+    "vidIQ connection/analysis",
+    "Fresh install on a different Mac",
+    "Packet-level outbound-traffic capture"
+  ]
+}

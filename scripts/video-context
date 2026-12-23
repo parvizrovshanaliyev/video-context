@@ -1,0 +1,4 @@
+#!/bin/zsh
+set -eu
+TASK_ROOT="${0:A:h:h}"
+exec "$TASK_ROOT/.venv/bin/python" "$TASK_ROOT/scripts/video_context.py" "$@"

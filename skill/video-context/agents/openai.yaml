@@ -1,0 +1,3 @@
+interface:
+  display_name: "Video Context"
+  short_description: "Extract sourced context from video links and local clips"

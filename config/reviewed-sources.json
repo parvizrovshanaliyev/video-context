@@ -1,0 +1,9 @@
+{
+  "review_date": "2026-12-03",
+  "repositories": [
+    {"name":"mcp-video-analyzer","url":"https://github.com/guimatheus92/mcp-video-analyzer","commit":"09c76e3228c36754f90a8c8128cbbba3d43cb9bc","license":"MIT","installed_version":"0.12.1"},
+    {"name":"video-extract-mcp","url":"https://github.com/yanlingLabs/video-extract-mcp","commit":"32d1861aaebcee4ccdfa2a459b2990e3d30d04c0","license":"MIT","installed":false},
+    {"name":"mira-skill","url":"https://github.com/Mira-AI-Tools/mira-skill","commit":"c2bd4c918ccae6f586ffd1e823df89427ca4b755","license":"MIT","installed":false},
+    {"name":"mcp-youtube-transcript","url":"https://github.com/jkawamoto/mcp-youtube-transcript","commit":"1afa2d2f9cbb7a2b42a0ea03a89550ac48be8da7","license":"MIT","installed":false}
+  ]
+}

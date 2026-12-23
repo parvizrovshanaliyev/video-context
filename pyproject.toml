@@ -1,0 +1,8 @@
+[project]
+name = "video-context-local"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["yt-dlp[default]==2026.11.23", "whisper-ctranslate2==0.5.9", "imageio-ffmpeg==0.8.2"]
+
+[tool.uv]
+package = false
