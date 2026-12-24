@@ -71,6 +71,10 @@ Uzun videoda `analyze` kadrları bütün uzunluğu əhatə etməyə bilər (44 d
 
 Mövcud keşlər avtomatik silinmir; saxlama müddəti üçün avtomatlaşdırma aktiv edilməyib. Lokal video importu 2 GiB ilə, analiz 600 saniyə ilə məhdudlaşdırılıb. Uzaq videonun ölçüsünə ayrıca sərt limit hələ qoyulmayıb; çox uzun videolar disk və emal vaxtı tələb edə bilər.
 
+## Baxılmış Instagram paylaşımları
+
+`data/instagram-ai-tools-seen.tsv` artıq işlənmiş paylaşımların siyahısıdır: linkdəki kod, növ (`reel` və ya `p`), tarix, status. Müqayisə kodla aparılır: faylda olmayan kod yenidir, `retry` yüklənməyib və yenidən yoxlanmalıdır. `done` nəticənin siyahıya salındığını bildirir, videonun tam izləndiyini yox. Yeni sətir yalnız nəticə yazıldıqdan sonra əlavə olunur. Müəllif adı, təsvir və transkript bu fayla yazılmır.
+
 ## Bərpa və yoxlama
 
 Apple Silicon macOS, Python 3.12 və `uv` tələb olunur. Asılılıqlar `uv.lock` və `package-lock.json` ilə kilidlənib. Rəsmi Node versiyası və arxiv SHA-256 dəyəri `config/node-runtime.json` daxilindədir.
