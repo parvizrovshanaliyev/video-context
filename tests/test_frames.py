@@ -20,6 +20,16 @@ class FramesTest(unittest.TestCase):
         for url in ['https://evil.example/x','http://rr1.googlevideo.com/x','https://googlevideo.com.evil.example/x','file:///etc/passwd']:
             with answer(url),self.assertRaises(vc.Closed):vc.stream_url('https://youtu.be/abcdefghijk',{})
         with answer('',1),self.assertRaises(vc.Closed):vc.stream_url('https://youtu.be/abcdefghijk',{})
+    def test_format_covers_portrait_and_landscape(self):
+        import yt_dlp
+        def pick(*sizes):
+            formats=[{'format_id':f'{w}x{h}','url':'https://x.googlevideo.com/v','ext':'mp4','protocol':'https','vcodec':'vp9','acodec':'none','width':w,'height':h,'aspect_ratio':round(w/h,2)} for w,h in sizes]
+            with yt_dlp.YoutubeDL({'quiet':True}) as ydl:
+                chosen=list(ydl.build_format_selector(vc.STREAM_FORMAT)({'formats':formats,'has_merged_format':False,'incomplete_formats':False}))
+            return chosen[0]['format_id'] if chosen else None
+        self.assertEqual(pick((720,1280),(1080,1920)),'1080x1920')
+        self.assertEqual(pick((608,1080),(1080,1920),(2160,3840)),'1080x1920')
+        self.assertEqual(pick((1280,720),(1920,1080),(3840,2160)),'1920x1080')
     def test_real_ffmpeg_on_synthetic_clip(self):
         import imageio_ffmpeg,os,subprocess
         ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()

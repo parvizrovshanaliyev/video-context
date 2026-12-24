@@ -85,9 +85,12 @@ def sample_times(start,end,count):
     if count==1:return [(start+end)/2]
     return [round(start+(end-start)*i/(count-1),2) for i in range(count)]
 
+# Portrait clips (Reels, Shorts) are 1080 wide and up to 1920 tall, so limit their width instead of height.
+STREAM_FORMAT='/'.join(f'{kind}{limit}[protocol^=https]' for limit in ('[aspect_ratio<1][width<=1080]','[height<=1080]') for kind in ('bv*','b'))
+
 def stream_url(source,env):
     """Resolve one direct video stream; nothing but the requested moments is fetched."""
-    result=subprocess.run([str(ROOT/'scripts/bin/yt-dlp'),'--quiet','--no-warnings','--no-playlist','-f','bv*[height<=1080][protocol^=https]/b[height<=1080][protocol^=https]','-g','--',source],env=env,capture_output=True,text=True,timeout=90)
+    result=subprocess.run([str(ROOT/'scripts/bin/yt-dlp'),'--quiet','--no-warnings','--no-playlist','-f',STREAM_FORMAT,'-g','--',source],env=env,capture_output=True,text=True,timeout=90)
     url=(result.stdout.strip().splitlines() or [''])[0];parsed=urlparse(url);host=(parsed.hostname or '').lower()
     if result.returncode or not url:raise Closed('VIDEO_STREAM_UNAVAILABLE')
     if parsed.scheme!='https' or not host.endswith(('.googlevideo.com','.cdninstagram.com','.fbcdn.net')):raise Closed('UNEXPECTED_STREAM_HOST')
