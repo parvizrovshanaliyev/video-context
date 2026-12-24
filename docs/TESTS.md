@@ -20,3 +20,14 @@
 Sintetik fixture özümüzün yaratdığımız rəngli kadr və sistem səsidir. Şəxsi Photos materialı bu sınaqlarda oxunmayıb. Açıq Reel üzrə iki çıxarılmış kadr ayrıca vizual yoxlanılıb; altı kadrın mövcudluğu tam video baxışı kimi təqdim edilmir.
 
 Ayrıca təmiz Mac quraşdırması, bütün platforma videoları, giriş tələb edən hesablar, Azərbaycan/Türk dilində ASR dəqiqliyi, Claude quraşdırması və paket səviyyəsində şəbəkə auditi yoxlanmayıb.
+
+## 24 dekabr 2026: layihələrin birləşdirilməsi
+
+| Yoxlama | Nəticə |
+|---|---|
+| Bütün testlər | 22 sınaq, sıfır xəta (şəbəkəsiz) |
+| Gemini-siz dəqiq kadr | 44 dəqiqəlik YouTube videosunda 10:34 anı çıxarıldı, ekrandakı kod oxundu |
+| Gemini-siz uzun analiz | 165 saniyə; 1177 transkript hissəsi, 6 kadr, son kadr 18:32 (tam əhatə deyil) |
+| Səsli lokal fayl | Yerli nitq modeli sintetik cümləni düzgün yazdı |
+| Gemini | Qənaətli rejim bir dəfə real cavab verdi; vaxt aralığı yalnız şəbəkəsiz yoxlanıb |
+| Yoxlanmayıb | `/video` yeni sessiyada başdan sona; Claude yolu ilə real Instagram Reel; `/watch` real cavabı |

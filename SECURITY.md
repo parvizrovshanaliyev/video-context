@@ -16,3 +16,9 @@ MCP stdio `initialize` və `tools/list` ilə yoxlanıb, səkkiz alət qaytarıb.
 Şəbəkə davranışı seçilmiş mənbə kodu, credential çıxarılması və praktik lokal emal yolu ilə yoxlanıb. Paket auditində sıfır məlum npm zəifliyi tapılıb; bu, bütün mümkün zəifliklərin və ya bütün outbound trafikin olmamasına zəmanət deyil. Paket səviyyəsində trafik capture sınağı aparılmayıb.
 
 Lokal model/keş təxminən 141 MiB, Python mühiti 278 MiB, Node paketləri 159 MiB, alətlər 216 MiB ölçülüb; run nəticələri və araşdırma mənbələri əlavə yer tutur. Şəxsi state faylları Git-dən kənardadır; avtomatik təmizləmə və schedule aktiv deyil.
+
+## Claude Code əmrləri (2026-12-24)
+
+- `video-context frames` videonun birbaşa axın ünvanını `yt-dlp` ilə tapır və FFmpeg ilə yalnız istənilən anların kadrlarını çıxarır. Axın yalnız `googlevideo.com`, `cdninstagram.com` və `fbcdn.net` hostlarından qəbul edilir; cookie və açar ötürülmür.
+- `/video` daxilində Gemini istəyə bağlıdır və yalnız açıq YouTube linkini və sualı Google-a göndərir. Açar Keychain-dən oxunur, yazılmır və xəta mətnindən silinir. Cavablar `~/.cache/claude-video-az` qovluğunda qalır.
+- `/watch` kənar layihədir və bu launcher-in sərhədindən kənardadır: Gemini rejimində lokal videonu Google-a yükləyə bilər. Şəxsi video üçün `/video` istifadə edin.
